@@ -1,23 +1,19 @@
 # nix-pklx
 
-**nix-pklx** (pronounced "pkl-ex") is a pure-Rust bridge between Apple's
-[Pkl configuration language](https://pkl-lang.org/) and
-[Nix](https://nixos.org/) expressions. It evaluates `.pkl` files directly and
-emits native Nix expressions — no JSON intermediate step.
+**nix-pklx** (pronounced "pkl-ex") is a pure-Rust bridge for bringing Apple's
+[Pkl](https://pkl-lang.org/) configuration into [Nix](https://nixos.org/). Built
+on [`pklr`](https://github.com/jdx/pklr), it evaluates `.pkl` files directly
+into Nix expressions without a JSON intermediate or external Pkl binary.
 
 ## Features
 
-- **Pkl → Nix**: evaluate `.pkl` files and produce Nix expression strings
-- **Class identity preserved**: Pkl class names are carried through as
-  `__pkl_class` metadata in the Nix output
-- **NixOS modules**: emit NixOS module skeletons from Pkl configs
-- **Nix library**: `importPkl` to consume Pkl files directly from Nix,
-  `toPkl` and `fromPkl` helpers for the reverse direction
-- **Pure Rust**: built on [`pklr`](https://github.com/jdx/pklr), a pure-Rust
-  Pkl evaluator — no external Pkl binary required
+Start with the [Quick Start](./getting-started/quick-start.md) to emit a Nix
+expression or NixOS module skeleton. For class instances, `__pkl_class` records
+the class name. From Nix, use `importPkl` to evaluate a Pkl file, `toPkl` to
+render a Nix value as Pkl, and `fromPkl` to work with evaluated values.
 
 ## Project Status
 
-nix-pklx is in early development (v0.1.0). The core evaluation and
-serialization paths are functional; the Nix library and advanced Pkl features
-(converters, `output` blocks, package imports) are being filled in.
+Version 0.2.3 ships the Nix library and supports `package://` ZIP imports.
+nix-pklx has no dedicated handling or regression tests for Pkl converters or
+`output` blocks.
