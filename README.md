@@ -6,22 +6,17 @@
 
 <!-- simit:badges:end -->
 
-Pkl ↔ Nix interop: evaluate Pkl files to native Nix expressions + Nix library.
-
-**pklx** is a pure-Rust bridge between Apple's [Pkl configuration language](https://pkl-lang.org/)
-and [Nix](https://nixos.org/). It evaluates `.pkl` files directly via
-[`pklr`](https://github.com/jdx/pklr) (a pure-Rust Pkl evaluator) and
-emits native Nix expressions — no JSON intermediate step.
+**pklx** is a pure-Rust bridge between Apple's [Pkl](https://pkl-lang.org/) and
+[Nix](https://nixos.org/). It evaluates `.pkl` files via
+[`pklr`](https://github.com/jdx/pklr) and emits native Nix expressions without a
+JSON intermediate or an external Pkl binary.
 
 ## Features
 
-- **Pkl → Nix**: evaluate `.pkl` files and produce Nix expression strings
-- **Class identity preserved**: Pkl class names are carried through as
-  `__pkl_class` metadata in the Nix output
-- **NixOS modules**: emit NixOS module skeletons from Pkl configs (`--module`)
-- **Nix library**: `importPkl` to consume Pkl files from Nix at build time,
-  `toPkl` and `fromPkl` helpers for the reverse direction
-- **Pure Rust**: no external Pkl binary required
+- Preserve class names as `__pkl_class` metadata.
+- Generate NixOS module skeletons with `--module`.
+- Evaluate Pkl at Nix build time with `importPkl`, render Nix values as
+  Pkl with `toPkl`, or consume Pkl values in Nix with `fromPkl`.
 
 ## CLI Usage
 
@@ -35,7 +30,7 @@ pklx eval --module config.pkl
 # Write to a file
 pklx eval config.pkl -o config.nix
 
-# Convert a Nix expression to Pkl syntax
+# Convert JSON to Pkl syntax
 pklx to-pkl '{"host": "example.com", "port": 443}'
 ```
 
@@ -61,11 +56,10 @@ pklx to-pkl '{"host": "example.com", "port": 443}'
 
 ## Migrating to 0.2
 
-Pklx 0.2.1 requires and re-exports Pklr 5.2 or newer within the 5.x series,
-and keeps Rust 1.88 as its minimum version.
-The async evaluation functions are unchanged; synchronous Pklr work runs on
-Tokio's blocking pool. Local imports, HTTP rewrites, package ZIPs, class
-metadata, data-only output, and typed deserialization remain supported.
+Pklx 0.2.1 requires and re-exports Pklr 5.2 or later in 5.x. Rust 1.88 remains
+the minimum. Async evaluation functions are unchanged; synchronous Pklr work
+runs on Tokio's blocking pool. Local imports, HTTP rewrites, package ZIPs,
+class metadata, data-only output, and typed deserialization still work.
 
 For custom HTTP configuration, replace `EvalOptions.client` and
 `pklx::pklr::reqwest` with `EvalOptions.agent` and `pklx::pklr::ureq`:
@@ -77,9 +71,9 @@ let options = pklx::pklr::EvalOptions {
 };
 ```
 
-Code constructing raw Pklr values must also migrate to Pklr's shared types:
-use `.into()` for strings and lists, and `pklx::pklr::value::ObjectMap` for
-object members. Use `ObjectSource::type_name()` to read class metadata.
+If you construct raw Pklr values, migrate to Pklr's shared types: use `.into()`
+for strings and lists, and `pklx::pklr::value::ObjectMap` for object members.
+Read class metadata with `ObjectSource::type_name()`.
 
 ## License
 

@@ -1,23 +1,22 @@
 # CLI Usage
 
-The `pklx` command-line tool provides several subcommands for working with
-Pkl files from Nix.
+The `pklx` CLI converts between formats and inspects imports.
 
 ## `pklx eval`
 
-Evaluate a `.pkl` file and emit a Nix expression:
+Evaluate a `.pkl` file to a Nix expression:
 
 ```bash
 pklx eval <file.pkl>
 ```
 
-With the `--module` flag, the output is wrapped in a NixOS module skeleton:
+Use `--module` to wrap the result in a NixOS module skeleton:
 
 ```bash
 pklx eval --module <file.pkl>
 ```
 
-Write output to a file with `--output`:
+Use `--output` to write to a file instead of stdout:
 
 ```bash
 pklx eval <file.pkl> -o config.nix
@@ -51,7 +50,7 @@ server = new {
 { server = { host = "example.com"; port = 443; tls = true; }; }
 ```
 
-Class instances — class names are preserved:
+Class names are preserved:
 
 ```pkl
 class User {
@@ -70,7 +69,7 @@ users = new {
 
 ## `pklx to-pkl`
 
-Convert a JSON-compatible Nix expression to Pkl syntax:
+Convert JSON, not general Nix syntax, to Pkl:
 
 ```bash
 pklx to-pkl '{"host": "example.com", "port": 443}'
@@ -78,7 +77,7 @@ pklx to-pkl '{"host": "example.com", "port": 443}'
 
 ## `pklx analyze`
 
-List all transitive local file imports of a `.pkl` file:
+List transitive local imports of a `.pkl` file:
 
 ```bash
 pklx analyze <file.pkl>
