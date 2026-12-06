@@ -30,7 +30,7 @@ pklx eval --module config.pkl
 # Write to a file
 pklx eval config.pkl -o config.nix
 
-# Convert a Nix expression to Pkl syntax
+# Convert JSON to Pkl syntax
 pklx to-pkl '{"host": "example.com", "port": 443}'
 ```
 
